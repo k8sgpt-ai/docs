@@ -34,11 +34,11 @@ K8sGPT maintainers will triage issues and review changes, but fixes depend on th
 
 ### Removal policy
 
-Community backends are reviewed at every minor release. A Community backend is removed after **three consecutive minor releases** in which its tests fail and the named maintainer has not provided a fix or an accepted remediation plan:
+Community backends are reviewed at every release. A Community backend is removed after **three consecutive releases** in which its tests fail and the named maintainer has not provided a fix or an accepted remediation plan:
 
-1. **First failing minor release:** the maintainers open a tracking issue, add the `provider/at-risk` label, and record the failure in the release notes.
-2. **Second consecutive failing minor release:** the backend is marked **deprecated** in this page and in the release notes, with migration guidance to `openai` or `customrest` where practical.
-3. **Third consecutive failing minor release:** the backend is removed from `pkg/ai`, the CLI backend list, and the documentation.
+1. **First failing release:** the maintainers open a tracking issue, add the `provider/at-risk` label, and record the failure in the release notes.
+2. **Second consecutive failing release:** the backend is marked **deprecated** in this page and in the release notes, with migration guidance to `openai` or `customrest` where practical.
+3. **Third consecutive failing release:** the backend is removed from `pkg/ai`, the CLI backend list, and the documentation.
 
 A green test run resets the counter. A removed backend can return through the normal contribution process with a named maintainer. A Community backend whose maintainer becomes unresponsive is treated as unmaintained and follows the same three-release path.
 
@@ -51,7 +51,7 @@ Before proposing a new backend, check whether the provider can be reached throug
 
 A new provider client should only be proposed when neither generic path can work. The proposal should include a named maintainer, tests, documentation, and a supported default model. New backends enter the Community tier.
 
-A Community backend can be promoted to Core after at least two consecutive minor releases with green CI and a K8sGPT maintainer willing to own it. A Core backend can be moved to Community if its original maintainer steps away, provided a new named maintainer adopts it; otherwise the removal policy above applies. Tier changes are recorded in the release notes.
+A Community backend can be promoted to Core after at least two consecutive releases with green CI and a K8sGPT maintainer willing to own it. A Core backend can be moved to Community if its original maintainer steps away, provided a new named maintainer adopts it; otherwise the removal policy above applies. Tier changes are recorded in the release notes.
 
 ## Using an OpenAI-compatible endpoint
 
@@ -83,7 +83,7 @@ k8sgpt analyze --explain --backend openai \
 
 `--custom-headers` takes `<key>:<value>` pairs and can be repeated. It is an `analyze` flag, not an `auth add` flag.
 
-For a private certificate authority, add the CA to the operating system or container trust store, or set `SSL_CERT_FILE` to the CA bundle path before running K8sGPT. No K8sGPT code change is required.
+For a private certificate authority, add the CA to the operating system or container trust store. On Linux, setting `SSL_CERT_FILE` to the CA bundle path before running K8sGPT also works. On macOS and Windows, Go versions before 1.27 ignore `SSL_CERT_FILE` for TLS roots, so use the system trust store there until a release built with Go 1.27 or newer is available. No K8sGPT code change is required.
 
 ## Using the custom REST adapter
 
@@ -131,7 +131,7 @@ The table below follows the backend order in `pkg/ai/iai.go`. The **Named mainta
 | `openai` | OpenAI Chat Completions and OpenAI-compatible APIs | Core | K8sGPT maintainers | Default backend; use `--baseurl` for compatible gateways. |
 | `anthropic` | Anthropic Messages API | Core | K8sGPT maintainers | Default model `claude-sonnet-4-6`. |
 | `localai` | LocalAI and OpenAI-compatible local servers | Core | K8sGPT maintainers | Reuses the OpenAI client. |
-| `ollama` | Ollama local API | Core | K8sGPT maintainers | Default endpoint `http://localhost:11434`, default model `llama3`. |
+| `ollama` | Ollama local API | Core | K8sGPT maintainers | Default endpoint `http://localhost:11434`. Pass `--model` explicitly to `k8sgpt auth add --backend ollama`: without it, the CLI currently saves `gpt-4o` (see [k8sgpt#1192](https://github.com/k8sgpt-ai/k8sgpt/issues/1192)). |
 | `azureopenai` | Azure OpenAI Service | Core | K8sGPT maintainers | Deployment name and API version are configured separately. |
 | `cohere` | Cohere API | Community | [@maxbrunet](https://github.com/maxbrunet) | Legacy integration; community-maintained. |
 | `amazonbedrock` | Amazon Bedrock | Core | K8sGPT maintainers | Uses AWS credentials and region selection. |
@@ -139,7 +139,7 @@ The table below follows the backend order in `pkg/ai/iai.go`. The **Named mainta
 | `amazonsagemaker` | Amazon SageMaker endpoints | Community | [@dkuroczk](https://github.com/dkuroczk) | Requires an endpoint name and region. |
 | `google` | Google Gemini API | Core | K8sGPT maintainers | Gemini models through Google AI Studio. |
 | `noopai` | FakeAI / no-op backend | Core | K8sGPT maintainers | Test and dry-run backend; does not call a model. |
-| `huggingface` | Hugging Face Inference API | Community | [@JuHyung-Son](https://github.com/JuHyung-Son) | Community-maintained. |
+| `huggingface` | Hugging Face Inference API | Community | [@JuHyung-Son](https://github.com/JuHyung-Son) | Community-maintained; the upstream API address is currently unavailable ([k8sgpt#2049](https://github.com/k8sgpt-ai/k8sgpt/issues/2049)), so this backend cannot return answers until that is resolved. |
 | `googlevertexai` | Google Vertex AI | Core | K8sGPT maintainers | Uses a Google Cloud project and region. |
 | `oci` | OCI Generative AI | Community | [@anders-swanson](https://github.com/anders-swanson) | Community-maintained. |
 | `customrest` | Any REST completion endpoint | Core | K8sGPT maintainers | Exact URL, custom request/response contract. |
