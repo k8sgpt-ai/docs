@@ -58,15 +58,15 @@ Amazon Bedrock allows building and scaling generative AI applications.
 
 - You will need to set the follow local environmental variables:
     ```
-    - AWS_ACCESS_KEY
+    - AWS_ACCESS_KEY_ID
     - AWS_SECRET_ACCESS_KEY
-    - AWS_DEFAULT_REGION
     ```
 
 - To configure backend in K8sGPT use auth command:
     ```bash
-    k8sgpt auth add --backend amazonbedrock --model anthropic.claude-v2
+    k8sgpt auth add --backend amazonbedrock --providerRegion <region> --model <model ID>
     ```
+    The region has to be one where Bedrock offers the model. If `AWS_DEFAULT_REGION` is set, it overrides `--providerRegion`.
 - Run the following command to analyze issues within your cluster using Amazon Bedrock:
     ```bash
     k8sgpt analyze --explain --backend amazonbedrock
@@ -112,9 +112,9 @@ Google [Gemini](https://blog.google/technology/ai/google-gemini-ai/#performance)
 > NOTE: Gemini API might be still rolling to some regions. See the [available regions](https://ai.google.dev/available_regions) for details.
 
 - To use Google Gemini API in K8sGPT, obtain [the API key](https://ai.google.dev/tutorials/setup).
-- To configure Google backend in K8sGPT with `gemini-pro` model (see all [models](https://ai.google.dev/models) here) use auth command:
+- To configure Google backend in K8sGPT with `gemini-3.8-flash` model (see all [models](https://ai.google.dev/models) here) use auth command:
     ```bash
-    k8sgpt auth add --backend googlevertexai --model gemini-pro --password "<Your API KEY>"
+    k8sgpt auth add --backend google --model gemini-3.8-flash --password "<Your API KEY>"
     ```
 - Run the following command to analyze issues within your cluster with the Google provider:
     ```bash
@@ -166,18 +166,13 @@ IBM® watsonx.ai™ AI studio is part of the IBM watsonx™ AI and data platform
 
 - To use [IBM watsonx.ai](https://dataplatform.cloud.ibm.com/login?context=wx), you'll need a watsonx API key and project ID for authentication.
 
-- You will need to set the follow local environmental variables:
-    ```
-    - WATSONX_API_KEY
-    - WATSONX_PROJECT_ID
-    ```
 - To configure backend in K8sGPT use auth command:
     ```bash
-    k8sgpt auth add --backend watsonxai --model ibm/granite-13b-chat-v2
+    k8sgpt auth add --backend ibmwatsonxai --model ibm/granite-4-h-small --providerId "<your project id>" --password "<Your API KEY>"
     ```
 - Run the following command to analyze issues within your cluster using IBM watsonx.ai:
     ```bash
-    k8sgpt analyze --explain --backend watsonxai
+    k8sgpt analyze --explain --backend ibmwatsonxai
     ```
 
 ## LocalAI
@@ -202,7 +197,7 @@ Ollama is a local model, which has an OpenAI compatible API. It supports the mod
 - To start the API server, follow the instruction in the [Ollama docs](https://github.com/ollama/ollama?tab=readme-ov-file#quickstart).
 - Authenticate K8sGPT with LocalAI:
     ```bash
-    k8sgpt auth add --backend localai --model <model_name> --baseurl http://localhost:11434
+    k8sgpt auth add --backend localai --model <model_name> --baseurl http://localhost:11434/v1
     ```
 - Analyze with a LocalAI backend:
     ```bash
