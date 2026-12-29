@@ -124,7 +124,7 @@ See the [Custom REST backend tutorial](../../tutorials/custom-rest-backend.md) f
 
 ## Current backend tiers
 
-The table below follows the backend order in `pkg/ai/iai.go`. The **Named maintainer** column identifies the community contact for Community backends; Core backends are owned by the K8sGPT maintainers.
+The table below follows the backend order in `pkg/ai/iai.go`. The **Named maintainer** column identifies the community contact for Community backends; Core backends are owned by the K8sGPT maintainers. The names come from the backend docs and source; each named maintainer has been asked to confirm in [k8sgpt-ai/k8sgpt#1880](https://github.com/k8sgpt-ai/k8sgpt/issues/1880), and a row stays **not confirmed yet** until they reply.
 
 | Backend (`--backend`) | Provider or API | Tier | Named maintainer | Notes |
 | --- | --- | --- | --- | --- |
@@ -133,21 +133,21 @@ The table below follows the backend order in `pkg/ai/iai.go`. The **Named mainta
 | `localai` | LocalAI and OpenAI-compatible local servers | Core | K8sGPT maintainers | Reuses the OpenAI client. |
 | `ollama` | Ollama local API | Core | K8sGPT maintainers | Default endpoint `http://localhost:11434`. Pass `--model` explicitly to `k8sgpt auth add --backend ollama`: without it, the CLI currently saves `gpt-4o` (see [k8sgpt#1192](https://github.com/k8sgpt-ai/k8sgpt/issues/1192)). |
 | `azureopenai` | Azure OpenAI Service | Core | K8sGPT maintainers | Deployment name and API version are configured separately. |
-| `cohere` | Cohere API | Community | [@maxbrunet](https://github.com/maxbrunet) | Legacy integration; community-maintained. |
+| `cohere` | Cohere API | Community | [@maxbrunet](https://github.com/maxbrunet) (not confirmed yet) | Legacy integration; community-maintained. |
 | `amazonbedrock` | Amazon Bedrock | Core | K8sGPT maintainers | Uses AWS credentials and region selection. |
 | `amazonbedrockconverse` | Amazon Bedrock Converse API | Core | K8sGPT maintainers | Uses the Bedrock Converse request format. |
-| `amazonsagemaker` | Amazon SageMaker endpoints | Community | [@dkuroczk](https://github.com/dkuroczk) | Requires an endpoint name and region. |
+| `amazonsagemaker` | Amazon SageMaker endpoints | Community | [@dkuroczk](https://github.com/dkuroczk) (not confirmed yet) | Requires an endpoint name and region. |
 | `google` | Google Gemini API | Core | K8sGPT maintainers | Gemini models through Google AI Studio. |
 | `noopai` | FakeAI / no-op backend | Core | K8sGPT maintainers | Test and dry-run backend; does not call a model. |
-| `huggingface` | Hugging Face Inference API | Community | [@JuHyung-Son](https://github.com/JuHyung-Son) | Community-maintained; the upstream API address is currently unavailable ([k8sgpt#2049](https://github.com/k8sgpt-ai/k8sgpt/issues/2049)), so this backend cannot return answers until that is resolved. |
+| `huggingface` | Hugging Face Inference API | Community | [@JuHyung-Son](https://github.com/JuHyung-Son) (not confirmed yet) | Community-maintained; the upstream API address is currently unavailable ([k8sgpt#2049](https://github.com/k8sgpt-ai/k8sgpt/issues/2049)), so this backend cannot return answers until that is resolved. |
 | `googlevertexai` | Google Vertex AI | Core | K8sGPT maintainers | Uses a Google Cloud project and region. |
-| `oci` | OCI Generative AI | Community | [@anders-swanson](https://github.com/anders-swanson) | Community-maintained. |
+| `oci` | OCI Generative AI | Community | [@anders-swanson](https://github.com/anders-swanson) (not confirmed yet) | Community-maintained. |
 | `customrest` | Any REST completion endpoint | Core | K8sGPT maintainers | Exact URL, custom request/response contract. |
-| `ibmwatsonxai` | IBM watsonx.ai | Community | [@jinsongo](https://github.com/jinsongo) | Community-maintained. |
-| `groq` | Groq Chat Completions | Community | [@majiayu000](https://github.com/majiayu000) | OpenAI-compatible; `openai` with `--baseurl` is the simpler route. |
-| `bedrockmantle` | Amazon Bedrock Mantle | Community | [@sankeyraut](https://github.com/sankeyraut) | OpenAI-compatible endpoint; has dedicated tests. |
-| `litellm` | LiteLLM proxy | Community | [@prodmanpd](https://github.com/prodmanpd) | Use `openai` with `--baseurl` for simple LiteLLM deployments. |
-| `gpt2giga` | GPT2Giga proxy | Community | [@doppoluv](https://github.com/doppoluv) | Community-maintained proxy integration. |
+| `ibmwatsonxai` | IBM watsonx.ai | Community | [@jinsongo](https://github.com/jinsongo) (not confirmed yet) | Community-maintained. |
+| `groq` | Groq Chat Completions | Community | [@majiayu000](https://github.com/majiayu000) (not confirmed yet) | OpenAI-compatible; `openai` with `--baseurl` is the simpler route. |
+| `bedrockmantle` | Amazon Bedrock Mantle | Community | [@sankeyraut](https://github.com/sankeyraut) (not confirmed yet) | OpenAI-compatible endpoint; has dedicated tests. |
+| `litellm` | LiteLLM proxy | Community | [@prodmanpd](https://github.com/prodmanpd) (not confirmed yet) | Use `openai` with `--baseurl` for simple LiteLLM deployments. |
+| `gpt2giga` | GPT2Giga proxy | Community | [@doppoluv](https://github.com/doppoluv) (not confirmed yet) | Community-maintained proxy integration. |
 
 ## Related pages
 
